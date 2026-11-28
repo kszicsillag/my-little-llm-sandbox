@@ -29,7 +29,15 @@ environment:
   GH_TOKEN: injected-by-egress-proxy
   # Skip telemetry, error reporting and other non-essential calls (Datadog, event logging):
   # fewer egress destinations and fewer requests carrying the injected credential.
-  CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: "1"
+  # Individual switches instead of CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC, which also
+  # makes Remote Control unavailable (it keeps working with only DISABLE_TELEMETRY set).
+  DISABLE_TELEMETRY: "1"                   # also stops feature-flag fetching
+  DISABLE_ERROR_REPORTING: "1"
+  DISABLE_FEEDBACK_COMMAND: "1"            # also /bug and /share
+  CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY: "1"
+  DISABLE_AUTOUPDATER: "1"
+  # No feature flags hides prompt suggestions; this turns them back on.
+  CLAUDE_CODE_ENABLE_PROMPT_SUGGESTION: "true"
 lifecycle:
   autoSuspendPolicy:
     enabled: true
